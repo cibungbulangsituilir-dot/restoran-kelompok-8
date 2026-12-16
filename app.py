@@ -5,17 +5,30 @@ import time
 import urllib.parse
 from datetime import datetime
 
+# ==========================================
+# FUNGSI PENCARI FILE LOGO & BANNER OTOMATIS
+# ==========================================
+def cari_gambar(nama_dasar):
+    for ext in [".png", ".jpg", ".jpeg"]:
+        nama_file = nama_dasar + ext
+        if os.path.exists(nama_file):
+            return nama_file
+    return None
+
+FILE_LOGO = cari_gambar("logo")
+FILE_BANNER = cari_gambar("banner")
+
 # Konfigurasi Halaman
 st.set_page_config(
     page_title="Restoran Kelompok 8 - Delivery",
-    page_icon="🍽️",
+    page_icon=FILE_LOGO if FILE_LOGO else "🍽️",
     layout="wide",
     initial_sidebar_state="expanded"
 )
 
 DATA_FILE = "data_restoran.json"
 IMAGE_DIR = "images"
-NO_WA_RESTORAN = "6281234567890"  # <-- GANTI dengan nomor WhatsApp Restoran Kelompok 8 (format 628xxx)
+NO_WA_RESTORAN = "6281234567890"  # <-- GANTI dengan nomor WhatsApp Restoran (format 628xxx)
 
 os.makedirs(IMAGE_DIR, exist_ok=True)
 
@@ -115,7 +128,6 @@ st.markdown("""
         transform: translateY(-2px);
     }
 
-    /* Tombol Khusus WhatsApp */
     .wa-btn {
         display: block;
         width: 100%;
@@ -222,11 +234,13 @@ def get_status_style(status):
 data = load_data()
 
 # ==========================================
-# SIDEBAR NAVIGASI
+# SIDEBAR NAVIGASI (DENGAN LOGO)
 # ==========================================
 with st.sidebar:
+    if FILE_LOGO:
+        st.image(FILE_LOGO, use_container_width=True)
     st.markdown("## 🍽️ Restoran Kelompok 8")
-    st.markdown("Lezat, Cepat, Hangat Sampai Tujuan!")
+    st.markdown("Prodi Sistem Informasi — ITB Visi Nusantara")
     st.divider()
     halaman = st.radio(
         "Menu Navigasi:",
@@ -237,15 +251,20 @@ with st.sidebar:
     st.caption("📍 Layanan Delivery Resmi Kelompok 8")
 
 # ==========================================
-# HALAMAN 1: PELANGGAN (PESAN ANTAR)
+# HALAMAN 1: PELANGGAN (PESAN ANTAR + BANNER)
 # ==========================================
 if halaman == "🛵 Pesan Antar":
-    st.markdown("""
-    <div class="hero-banner">
-        <h1>🍽️ Restoran Kelompok 8 — Pesan Antar Online</h1>
-        <p>Nikmati hidangan favorit langsung dari rumah. Pilih menu, isi alamat, kurir kami siap meluncur!</p>
-    </div>
-    """, unsafe_allow_html=True)
+    if FILE_BANNER:
+        st.image(FILE_BANNER, use_container_width=True)
+    else:
+        st.markdown("""
+        <div class="hero-banner">
+            <h1>🍽️ Restoran Kelompok 8 — Pesan Antar Online</h1>
+            <p>Prodi Sistem Informasi • ITB Visi Nusantara | Pilih menu, isi alamat, kurir siap meluncur!</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+    st.write("")
 
     filter_kat = st.segmented_control(
         "Filter Kategori Menu:",
@@ -350,7 +369,6 @@ if halaman == "🛵 Pesan Antar":
                     st.session_state["pesanan_terakhir"] = pesanan_baru
                     st.balloons()
 
-            # Tampilkan kotak konfirmasi + tombol WhatsApp setelah pesanan tersimpan
             if "pesanan_terakhir" in st.session_state:
                 p_last = st.session_state["pesanan_terakhir"]
                 link_wa = buat_link_wa(p_last)
@@ -468,7 +486,6 @@ elif halaman == "🔐 Admin Restoran":
                                 st.success("Status diperbarui!")
                                 st.rerun()
 
-                            # Tombol cepat bagi Admin/Kurir untuk chat pelanggan via WhatsApp
                             hp_pelanggan = p["no_hp"].strip()
                             if hp_pelanggan.startswith("0"):
                                 hp_pelanggan = "62" + hp_pelanggan[1:]
