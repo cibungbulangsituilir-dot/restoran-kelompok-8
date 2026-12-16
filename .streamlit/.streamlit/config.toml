@@ -1,0 +1,15 @@
+[theme]
+# Warna utama untuk tombol, garis fokus input, dan pilihan aktif (Oranye Kuliner)
+primaryColor = "#FF512F"
+
+# Warna latar belakang utama halaman (Krem Hangat)
+backgroundColor = "#FFFBF7"
+
+# Warna latar belakang sekunder untuk kotak input, container, dan sidebar (Persik Lembut)
+secondaryBackgroundColor = "#FFF4E6"
+
+# Warna teks utama agar kontras dan nyaman dibaca (Abu-abu Arang Gelap)
+textColor = "#212529"
+
+# Jenis huruf modern bawaan Streamlit
+font = "sans serif"

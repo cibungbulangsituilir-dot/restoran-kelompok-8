@@ -1,0 +1,45 @@
+{
+    "menu": [
+        {
+            "id": 1,
+            "nama": "Nasi Goreng Spesial Kelompok 8",
+            "harga": 22000,
+            "kategori": "Makanan",
+            "tersedia": true
+        },
+        {
+            "id": 2,
+            "nama": "Ayam Bakar Madu + Lalapan",
+            "harga": 25000,
+            "kategori": "Makanan",
+            "tersedia": true
+        },
+        {
+            "id": 3,
+            "nama": "Mie Tek-Tek Kuah Pedas",
+            "harga": 18000,
+            "kategori": "Makanan",
+            "tersedia": true
+        },
+        {
+            "id": 4,
+            "nama": "Es Teh Manis Jumbo",
+            "harga": 6000,
+            "kategori": "Minuman",
+            "tersedia": true
+        },
+        {
+            "id": 5,
+            "nama": "Es Jeruk Peras Segar",
+            "harga": 8000,
+            "kategori": "Minuman",
+            "tersedia": true
+        }
+    ],
+    "pesanan": [],
+    "ongkir_wilayah": {
+        "Area Kampus / Sekitar Restoran": 5000,
+        "Dalam Kota (Jarak 3 - 7 km)": 10000,
+        "Luar Kecamatan (Jarak > 7 km)": 15000
+    }
+}
