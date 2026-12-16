@@ -4,19 +4,25 @@ import os
 import time
 import urllib.parse
 from datetime import datetime
+from PIL import Image
 
 # ==========================================
-# FUNGSI PENCARI FILE LOGO & BANNER OTOMATIS
+# FUNGSI PENCARI & VALIDASI GAMBAR AMAN
 # ==========================================
-def cari_gambar(nama_dasar):
+def cari_gambar_valid(nama_dasar):
     for ext in [".png", ".jpg", ".jpeg"]:
         nama_file = nama_dasar + ext
-        if os.path.exists(nama_file):
-            return nama_file
+        if os.path.exists(nama_file) and os.path.getsize(nama_file) > 0:
+            try:
+                with Image.open(nama_file) as img:
+                    img.verify()
+                return nama_file
+            except Exception:
+                continue
     return None
 
-FILE_LOGO = cari_gambar("logo")
-FILE_BANNER = cari_gambar("banner")
+FILE_LOGO = cari_gambar_valid("logo")
+FILE_BANNER = cari_gambar_valid("banner")
 
 # Konfigurasi Halaman
 st.set_page_config(
@@ -28,7 +34,7 @@ st.set_page_config(
 
 DATA_FILE = "data_restoran.json"
 IMAGE_DIR = "images"
-NO_WA_RESTORAN = "6281234567890"  # <-- GANTI dengan nomor WhatsApp Restoran (format 628xxx)
+NO_WA_RESTORAN = "6285817760307"  # <-- GANTI dengan nomor WhatsApp Restoran (format 628xxx)
 
 os.makedirs(IMAGE_DIR, exist_ok=True)
 
@@ -234,11 +240,14 @@ def get_status_style(status):
 data = load_data()
 
 # ==========================================
-# SIDEBAR NAVIGASI (DENGAN LOGO)
+# SIDEBAR NAVIGASI (AMAN DARI ERROR GAMBAR)
 # ==========================================
 with st.sidebar:
     if FILE_LOGO:
-        st.image(FILE_LOGO, use_container_width=True)
+        try:
+            st.image(FILE_LOGO, use_container_width=True)
+        except Exception:
+            pass
     st.markdown("## 🍽️ Restoran Kelompok 8")
     st.markdown("Prodi Sistem Informasi — ITB Visi Nusantara")
     st.divider()
@@ -254,9 +263,15 @@ with st.sidebar:
 # HALAMAN 1: PELANGGAN (PESAN ANTAR + BANNER)
 # ==========================================
 if halaman == "🛵 Pesan Antar":
+    banner_tampil = False
     if FILE_BANNER:
-        st.image(FILE_BANNER, use_container_width=True)
-    else:
+        try:
+            st.image(FILE_BANNER, use_container_width=True)
+            banner_tampil = True
+        except Exception:
+            banner_tampil = False
+
+    if not banner_tampil:
         st.markdown("""
         <div class="hero-banner">
             <h1>🍽️ Restoran Kelompok 8 — Pesan Antar Online</h1>
@@ -290,9 +305,15 @@ if halaman == "🛵 Pesan Antar":
 
                 with c_img:
                     path_gambar = item.get("gambar", "")
-                    if path_gambar and os.path.exists(path_gambar):
-                        st.image(path_gambar, use_container_width=True)
-                    else:
+                    gambar_ok = False
+                    if path_gambar and os.path.exists(path_gambar) and os.path.getsize(path_gambar) > 0:
+                        try:
+                            st.image(path_gambar, use_container_width=True)
+                            gambar_ok = True
+                        except Exception:
+                            gambar_ok = False
+
+                    if not gambar_ok:
                         ikon = "🥤" if item["kategori"] == "Minuman" else "🍛"
                         st.markdown(
                             f"<div style='background: linear-gradient(135deg, #FFE8CC 0%, #FFD8A8 100%); "
@@ -536,9 +557,14 @@ elif halaman == "🔐 Admin Restoran":
 
                         with ec_img:
                             path_gbr = m.get("gambar", "")
-                            if path_gbr and os.path.exists(path_gbr):
-                                st.image(path_gbr, use_container_width=True)
-                            else:
+                            gbr_ok = False
+                            if path_gbr and os.path.exists(path_gbr) and os.path.getsize(path_gbr) > 0:
+                                try:
+                                    st.image(path_gbr, use_container_width=True)
+                                    gbr_ok = True
+                                except Exception:
+                                    gbr_ok = False
+                            if not gbr_ok:
                                 st.caption("📷 Tanpa foto")
 
                         with ec_detail:
