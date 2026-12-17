@@ -43,40 +43,53 @@ os.makedirs(IMAGE_DIR, exist_ok=True)
 # ==========================================
 st.markdown("""
 <style>
+    /* Paksa latar utama selalu krem terang & teks utama selalu gelap tajam */
     .stApp {
-        background-color: #FFFBF7;
+        background-color: #FFFBF7 !important;
+        color: #212529 !important;
     }
 
-    [data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #FF512F 0%, #DD2476 100%);
+    /* Pastikan semua label, paragraf, dan judul di halaman utama berwarna gelap */
+    .stApp p, .stApp span, .stApp label, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp div {
+        color: #212529;
     }
-    [data-testid="stSidebar"] * {
+
+    /* Sidebar tetap gradasi oranye-merah dengan teks putih yang jelas */
+    [data-testid="stSidebar"] {
+        background: linear-gradient(180deg, #FF512F 0%, #DD2476 100%) !important;
+    }
+    [data-testid="stSidebar"] h1,
+    [data-testid="stSidebar"] h2,
+    [data-testid="stSidebar"] h3,
+    [data-testid="stSidebar"] p,
+    [data-testid="stSidebar"] span,
+    [data-testid="stSidebar"] label,
+    [data-testid="stSidebar"] .stCaption {
         color: #FFFFFF !important;
     }
 
+    /* Paksa kotak input & dropdown agar background putih dan tulisan hitam */
+    input, textarea, select, [data-baseweb="select"] > div {
+        background-color: #FFFFFF !important;
+        color: #212529 !important;
+    }
+
+    /* Banner Hero Header */
     .hero-banner {
         background: linear-gradient(135deg, #FF512F 0%, #F09819 100%);
         padding: 24px 30px;
         border-radius: 16px;
-        color: white;
         box-shadow: 0 8px 20px rgba(255, 81, 47, 0.25);
         margin-bottom: 24px;
     }
-    .hero-banner h1 {
-        margin: 0;
-        font-size: 2rem;
-        font-weight: 800;
-        color: #FFFFFF;
-    }
-    .hero-banner p {
-        margin: 6px 0 0 0;
-        font-size: 1.05rem;
-        opacity: 0.95;
+    .hero-banner h1, .hero-banner p {
+        color: #FFFFFF !important;
     }
 
+    /* Badge Kategori */
     .badge-makanan {
         background-color: #FFE8D6;
-        color: #D9480F;
+        color: #D9480F !important;
         padding: 3px 10px;
         border-radius: 20px;
         font-size: 12px;
@@ -86,7 +99,7 @@ st.markdown("""
     }
     .badge-minuman {
         background-color: #D0EBFF;
-        color: #1864AB;
+        color: #1864AB !important;
         padding: 3px 10px;
         border-radius: 20px;
         font-size: 12px;
@@ -96,7 +109,7 @@ st.markdown("""
     }
     .badge-paket {
         background-color: #D3F9D8;
-        color: #2B8A3E;
+        color: #2B8A3E !important;
         padding: 3px 10px;
         border-radius: 20px;
         font-size: 12px;
@@ -105,35 +118,39 @@ st.markdown("""
         margin-bottom: 6px;
     }
 
+    /* Harga Menonjol */
     .harga-tag {
-        color: #E8590C;
+        color: #E8590C !important;
         font-size: 1.15rem;
         font-weight: 800;
         margin-top: 4px;
     }
 
+    /* Kotak Ringkasan Total */
     .total-box {
         background: linear-gradient(135deg, #FFF4E6 0%, #FFE8CC 100%);
         border: 2px solid #FFA94D;
         border-radius: 12px;
         padding: 16px;
         margin: 12px 0;
+        color: #212529 !important;
     }
 
+    /* Tombol Utama */
     div.stButton > button[kind="primary"] {
-        background: linear-gradient(90deg, #FF512F 0%, #F09819 100%);
+        background: linear-gradient(90deg, #FF512F 0%, #F09819 100%) !important;
         border: none;
         border-radius: 10px;
         font-weight: 700;
         padding: 0.6rem 1rem;
-        color: white;
         box-shadow: 0 4px 12px rgba(255, 81, 47, 0.3);
-        transition: transform 0.15s ease;
     }
-    div.stButton > button[kind="primary"]:hover {
-        transform: translateY(-2px);
+    div.stButton > button[kind="primary"] p,
+    div.stButton > button[kind="primary"] span {
+        color: #FFFFFF !important;
     }
 
+    /* Tombol WhatsApp */
     .wa-btn {
         display: block;
         width: 100%;
@@ -147,19 +164,6 @@ st.markdown("""
         border-radius: 10px;
         margin-top: 10px;
         box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35);
-        transition: transform 0.15s ease;
-    }
-    .wa-btn:hover {
-        transform: translateY(-2px);
-        color: #FFFFFF !important;
-    }
-
-    .status-pill {
-        padding: 6px 14px;
-        border-radius: 20px;
-        font-weight: 700;
-        font-size: 14px;
-        display: inline-block;
     }
 </style>
 """, unsafe_allow_html=True)
