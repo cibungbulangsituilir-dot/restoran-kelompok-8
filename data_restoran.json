@@ -2,7 +2,7 @@
     "menu": [
         {
             "id": 1,
-            "nama": "Nasi Goreng Spesial Kelompok 8",
+            "nama": "Nasi Goreng Spesial",
             "harga": 22000,
             "kategori": "Makanan",
             "tersedia": true
