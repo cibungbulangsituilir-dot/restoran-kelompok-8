@@ -185,7 +185,7 @@ def load_data():
     if not os.path.exists(DATA_FILE):
         default_data = {
             "menu": [
-                {"id": 1, "nama": "Nasi Goreng Spesial Kelompok 8", "harga": 22000, "kategori": "Makanan", "tersedia": True, "gambar": ""},
+                {"id": 1, "nama": "Nasi Goreng Spesial", "harga": 22000, "kategori": "Makanan", "tersedia": True, "gambar": ""},
                 {"id": 2, "nama": "Ayam Bakar Madu + Lalapan", "harga": 25000, "kategori": "Makanan", "tersedia": True, "gambar": ""},
                 {"id": 3, "nama": "Mie Tek-Tek Kuah Pedas", "harga": 18000, "kategori": "Makanan", "tersedia": True, "gambar": ""},
                 {"id": 4, "nama": "Es Teh Manis Jumbo", "harga": 6000, "kategori": "Minuman", "tersedia": True, "gambar": ""},
